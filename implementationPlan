@@ -1,0 +1,46 @@
+# Şirket Dijital İkizi Simülasyon Paneli - Uygulama Planı
+
+Bu proje, bir şirketin operasyonlarını Dijital İkiz (Digital Twin) konseptiyle simüle eden, son derece duyarlı, modern ve görsel olarak göz alıcı bir Tek Sayfa Uygulamasıdır (SPA). Kullanıcılar temel ERP parametrelerini ayarlayabilir ve finansal durum, müşteri memnuniyeti, personel kaybı ve stoklar üzerindeki etkisini anlık olarak gözlemleyebilirler.
+
+## Genel Özellikler
+1. **Turuncu & Beyaz Renk Paleti**: Tasarım sistemi, canlı turuncu (`#ff6b00`) vurgular, derin füme metinler ve turuncu mikro etkileşimler (hover efektleri, aktif kaydırıcılar ve grafikler) içeren premium, temiz ve kurumsal bir beyaz/açık gri tabana sahiptir.
+2. **Çift Dil Desteği (TR/EN)**: Sağ üstte bulunan dil seçici; arayüzü, metrikleri, simülasyon analizlerini ve ipuçlarını dinamik olarak Türkçe ve İngilizce arasında değiştirir.
+3. **Teknoloji Yığını**: Tamamen saf HTML, CSS ve Javascript kullanılarak oluşturulmuştur. Grafik görselleştirmeleri için CDN üzerinden entegre edilen Chart.js kütüphanesi kullanılmıştır.
+4. **Proje Dizini**: Proje `C:\Users\Lenovo\.gemini\antigravity\scratch\digital-twin-company-sim` adresinde yer almaktadır.
+
+---
+
+## Önerilen Değişiklikler ve Dosya Yapısı
+
+### 1. [index.html](file:///C:/Users/Lenovo/.gemini/antigravity/scratch/digital-twin-company-sim/index.html)
+Uygulamanın ana giriş noktasıdır:
+- **Giriş Paneli**: Yumuşak turuncu gölgelendirmeli, modern ve estetik kart yapısı.
+- **Kayıt Ol Paneli**: İsim, e-posta/kullanıcı adı ve şifreyle yeni hesap oluşturma formu.
+- **Şifremi Unuttum Paneli**: Kayıtlı e-postaya şifre sıfırlama bağlantısı gönderme ekranı.
+- **Dashboard Paneli**: Sol kısımda ERP parametre ayarları (Stok Seviyesi, Reklam Bütçesi, Maaş Artışı, Personel Değişimi, Ürün Fiyatı), üst kısımda profil ve Çıkış butonu, merkezde KPI kartları, trend grafikleri ve Yapay Zeka Öngörü Paneli yer alır.
+
+### 2. [style.css](file:///C:/Users/Lenovo/.gemini/antigravity/scratch/digital-twin-company-sim/style.css)
+Görsel tasarımı tanımlayan CSS dosyası:
+- Turuncu/Beyaz tema değişkenleri (HSL renkler, gölgeler, yumuşak geçişler).
+- İnce arka plan ışıltıları ve cam morfolojisi (glassmorphism) detayları.
+- Duyarlı (responsive) grid ve esnek (flexbox) yerleşim tasarımları.
+
+### 3. [app.js](file:///C:/Users/Lenovo/.gemini/antigravity/scratch/digital-twin-company-sim/app.js)
+Çekirdek uygulama mantığını yöneten JS dosyası:
+- Yetkilendirme ve kayıt olma mantığı (in-memory kullanıcı yönetimi).
+- ERP parametrelerinin simülasyon motoru üzerinden hesaplanması.
+- Chart.js ile dinamik grafik güncellemeleri.
+- Türkçe ve İngilizce dil sözlükleri ve anlık arayüz çevrimleri.
+- Şirket sağlığını denetleyen Yapay Zeka öngörü üreticisi.
+
+---
+
+## Doğrulama Planı
+
+### Manuel Testler
+1. `index.html` dosyasını tarayıcıda açın.
+2. Arayüzün Turuncu/Beyaz temasının kurumsal ve modern göründüğünü doğrulayın.
+3. TR ve EN dilleri arasında geçiş yaparak tüm başlıkların, girdilerin ve grafik etiketlerinin doğru şekilde çevrildiğini kontrol edin.
+4. Kayıt Ol formunu kullanarak yeni bir kullanıcı oluşturun ve ardından bu bilgilerle giriş yapın.
+5. ERP sürgülerini değiştirip "Simülasyonu Çalıştır" butonuna tıklayarak grafik ve verilerin dinamik güncellendiğini doğrulayın.
+6. Çıkış butonuna basıp giriş ekranına yönlendirildiğinizi kontrol edin.

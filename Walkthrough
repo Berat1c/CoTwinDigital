@@ -1,0 +1,39 @@
+# Şirket Dijital İkizi Simülasyon Paneli - Walkthrough (Geliştirme Özeti)
+
+Proje başarıyla oluşturulmuş ve yerel geliştirme sunucusu üzerinde yayına alınmıştır.
+
+## Proje Dosya Yapısı
+Tüm kaynak kod dosyaları aşağıdaki dizinde yer almaktadır: [digital-twin-company-sim](file:///C:/Users/Lenovo/.gemini/antigravity/scratch/digital-twin-company-sim/).
+
+1. **[index.html](file:///C:/Users/Lenovo/.gemini/antigravity/scratch/digital-twin-company-sim/index.html)**: Giriş, kayıt olma, şifre sıfırlama formları ve dashboard yapısını barındıran HTML dosyası.
+2. **[style.css](file:///C:/Users/Lenovo/.gemini/antigravity/scratch/digital-twin-company-sim/style.css)**: Modern tipografi (Inter/Outfit), duyarlı grid yapısı ve turuncu/beyaz renk şemasını uygulayan stil dosyası.
+3. **[app.js](file:///C:/Users/Lenovo/.gemini/antigravity/scratch/digital-twin-company-sim/app.js)**: ERP simülasyon hesaplamalarını, bellek üstü kullanıcı listesini ve TR/EN çevirilerini yöneten Javascript dosyası.
+
+---
+
+## Geliştirilen Temel Özellikler
+- **Güvenli & Estetik Yetkilendirme Panelleri**:
+  - **Giriş Yap**: Kullanıcı adı/e-posta ve şifreyle giriş.
+  - **Kayıt Ol**: İsim soyisim, kullanıcı adı ve şifre belirleyerek dinamik hesap oluşturma. Yeni hesaplar anında belleğe yazılır ve giriş yapılabilir hale gelir.
+  - **Şifremi Unuttum**: Şifre sıfırlama taleplerini simüle eden alan.
+  - **Çıkış Butonu**: Arayüzün sağ üst köşesinde konumlandırılmış, oturumu güvenle kapatan buton.
+- **Dil Seçimi**: TR ve EN dilleri arasında dinamik geçiş; grafikler, yapay zeka analizleri ve parametreler anında çevrilir.
+- **Dinamik ERP Kontrol Paneli**:
+  - Hedef Stok Seviyesi (Stok Miktarı)
+  - Aylık Reklam Bütçesi (Reklam Bütçesi)
+  - Maaş Artış Oranı (Maaş Artışı)
+  - Personel Sayısı Değişimi (İşe alım/İşten çıkarma)
+  - Ürün Satış Fiyatı (Fiyatlandırma)
+- **Görsel Raporlama (Chart.js)**: Net kar/zarar, ciro, stok miktarı ve çalışan sayısı trendlerini 6 aylık periyotlarla gösteren etkileşimli çizgi grafik.
+- **Yapay Zeka Analiz Motoru**: Şirket kar/zarar durumuna göre dinamik uyarılar (İflas uyarısı, stok yetersizliği, yüksek stok maliyeti, personel memnuniyetsizliği vb.) üretir.
+
+---
+
+## Doğrulama ve Sunucu Bilgileri
+- Sunucu arka planda Python HTTP modülüyle başlatılmıştır:
+  ```bash
+  python -m http.server 8080
+  ```
+- **Yerel Adres**: [http://localhost:8080](http://localhost:8080)
+- **Hazır Demo Kullanıcısı**: Kullanıcı adı `demo@company.com`, şifre `password`.
+- **Kendi Hesabınızı Oluşturma**: Giriş ekranındaki **Kayıt Ol** butonu aracılığıyla kendi hesabınızı oluşturup hemen giriş yapabilirsiniz.

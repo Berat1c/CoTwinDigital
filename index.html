@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Digital Twin Şirket Simülasyonu</title>
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- BACKGROUND EFFECTS -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- MAIN APP CONTAINER -->
+    <div id="app">
+        
+        <!-- 1. AUTHENTICATION WRAPPER -->
+        <div id="auth-container" class="auth-wrapper">
+            <div class="auth-card">
+                <!-- Lang Switcher in Auth -->
+                <div class="auth-lang-selector">
+                    <button class="lang-btn active" data-lang="tr">TR</button>
+                    <span>|</span>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+
+                <div class="auth-header">
+                    <div class="auth-logo">
+                        <i class="fa-solid fa-industry logo-icon"></i>
+                        <h2>CoTwin <span class="logo-accent">Digital</span></h2>
+                    </div>
+                    <p id="auth-subtitle">Şirketinizin dijital ikiziyle geleceği simüle edin.</p>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <form id="login-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="login-username" id="label-username">E-posta veya Kullanıcı Adı</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-envelope input-icon"></i>
+                            <input type="text" id="login-username" placeholder="demo@company.com" required autocomplete="username">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password" id="label-password">Şifre</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <a href="#" id="forgot-password-link" class="text-link">Şifremi Unuttum</a>
+                    </div>
+
+                    <button type="submit" id="btn-login" class="btn btn-primary btn-block">Giriş Yap</button>
+
+                    <div class="auth-footer" style="margin-top: 16px;">
+                        <span id="txt-no-account" style="font-size: 0.85rem; color: var(--text-secondary);">Hesabınız yok mu? </span>
+                        <a href="#" id="go-to-register-link" class="text-link">Kayıt Ol</a>
+                    </div>
+                </form>
+
+                <!-- REGISTER FORM (Initially Hidden) -->
+                <form id="register-form" class="auth-form hidden">
+                    <div class="form-group">
+                        <label for="reg-name" id="label-reg-name">İsim Soyisim</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user input-icon"></i>
+                            <input type="text" id="reg-name" placeholder="John Doe" required autocomplete="name">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-username" id="label-reg-username">E-posta veya Kullanıcı Adı</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-envelope input-icon"></i>
+                            <input type="text" id="reg-username" placeholder="demo@company.com" required autocomplete="username">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-password" id="label-reg-password">Şifre</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="reg-password" placeholder="••••••••" required autocomplete="new-password">
+                        </div>
+                    </div>
+
+                    <div id="register-message" class="info-alert hidden">
+                        <!-- Message will be dynamic -->
+                    </div>
+
+                    <button type="submit" id="btn-register" class="btn btn-primary btn-block">Hesap Oluştur</button>
+
+                    <div class="auth-footer" style="margin-top: 16px;">
+                        <span id="txt-have-account" style="font-size: 0.85rem; color: var(--text-secondary);">Zaten hesabınız var mı? </span>
+                        <a href="#" id="back-to-login-from-reg" class="text-link">Giriş Yap</a>
+                    </div>
+                </form>
+
+                <!-- FORGOT PASSWORD FORM (Initially Hidden) -->
+                <form id="forgot-form" class="auth-form hidden">
+                    <div class="form-group">
+                        <label for="forgot-email" id="label-forgot-email">Kayıtlı E-posta Adresi</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-envelope input-icon"></i>
+                            <input type="email" id="forgot-email" placeholder="demo@company.com" required>
+                        </div>
+                    </div>
+
+                    <div id="forgot-message" class="info-alert hidden">
+                        <!-- Message will be dynamic -->
+                    </div>
+
+                    <button type="submit" id="btn-reset-password" class="btn btn-primary btn-block">Şifre Sıfırlama Bağlantısı Gönder</button>
+                    
+                    <div class="auth-footer" style="margin-top: 16px;">
+                        <a href="#" id="back-to-login-link" class="text-link"><i class="fa-solid fa-arrow-left"></i> Giriş Paneline Dön</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 2. DASHBOARD WRAPPER (Initially Hidden) -->
+        <div id="dashboard-container" class="dashboard-wrapper hidden">
+            <!-- HEADER -->
+            <header class="main-header">
+                <div class="header-brand">
+                    <i class="fa-solid fa-industry logo-icon"></i>
+                    <h1>CoTwin <span class="logo-accent">Digital</span></h1>
+                    <span class="badge badge-orange font-accent">Digital Twin v1.0</span>
+                </div>
+                <div class="header-controls">
+                    <!-- Language Selection -->
+                    <div class="lang-selector">
+                        <button class="lang-btn active" data-lang="tr">TR</button>
+                        <button class="lang-btn" data-lang="en">EN</button>
+                    </div>
+                    <!-- User Profile / Logout -->
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <span id="user-display-name" class="user-name">CEO Demo</span>
+                        <button id="btn-logout" class="logout-btn" title="Çıkış Yap">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- MAIN WORKSPACE -->
+            <main class="dashboard-content">
+                <!-- SIDEBAR: ERP PARAMETERS -->
+                <aside class="erp-sidebar">
+                    <div class="sidebar-section-title">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span id="txt-erp-params">ERP Simülasyon Parametreleri</span>
+                    </div>
+
+                    <!-- PRESETS SCENARIOS -->
+                    <div class="preset-scenarios-container">
+                        <span class="small-title" id="txt-scenario-presets">Senaryo Şablonları</span>
+                        <div class="presets-grid">
+                            <button class="btn btn-outline btn-sm active" data-preset="balanced" id="preset-balanced">Dengeli</button>
+                            <button class="btn btn-outline btn-sm" data-preset="growth" id="preset-growth">Büyüme</button>
+                            <button class="btn btn-outline btn-sm" data-preset="crisis" id="preset-crisis">Kriz</button>
+                            <button class="btn btn-outline btn-sm" data-preset="cost-cut" id="preset-cost-cut">Tasarruf</button>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <!-- PARAMETER SLIDERS -->
+                    <div class="sliders-list">
+                        <!-- 1. Stock quantity -->
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="param-stock" id="label-param-stock">Hedef Stok Seviyesi (Adet)</label>
+                                <span class="slider-val" id="val-stock">5,000</span>
+                            </div>
+                            <input type="range" id="param-stock" min="1000" max="20000" step="500" value="5000">
+                            <div class="slider-footer">
+                                <span>1k</span>
+                                <span>20k</span>
+                            </div>
+                        </div>
+
+                        <!-- 2. Advertising Budget -->
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="param-marketing" id="label-param-marketing">Aylık Reklam Bütçesi ($)</label>
+                                <span class="slider-val" id="val-marketing">$2,500</span>
+                            </div>
+                            <input type="range" id="param-marketing" min="500" max="15000" step="500" value="2500">
+                            <div class="slider-footer">
+                                <span>$500</span>
+                                <span>$15k</span>
+                            </div>
+                        </div>
+
+                        <!-- 3. Salary Increase -->
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="param-salary" id="label-param-salary">Maaş Artış Oranı (%)</label>
+                                <span class="slider-val" id="val-salary">%10</span>
+                            </div>
+                            <input type="range" id="param-salary" min="0" max="60" step="5" value="10">
+                            <div class="slider-footer">
+                                <span>%0</span>
+                                <span>%60</span>
+                            </div>
+                        </div>
+
+                        <!-- 4. Personnel Change -->
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="param-personnel" id="label-param-personnel">Personel Sayısı Değişimi (Aylık)</label>
+                                <span class="slider-val" id="val-personnel">0</span>
+                            </div>
+                            <input type="range" id="param-personnel" min="-10" max="15" step="1" value="0">
+                            <div class="slider-footer">
+                                <span>-10 (İşten Çıkarma)</span>
+                                <span>+15 (İşe Alım)</span>
+                            </div>
+                        </div>
+
+                        <!-- 5. Product Price -->
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="param-price" id="label-param-price">Ürün Satış Fiyatı ($)</label>
+                                <span class="slider-val" id="val-price">$150</span>
+                            </div>
+                            <input type="range" id="param-price" min="50" max="400" step="10" value="150">
+                            <div class="slider-footer">
+                                <span>$50</span>
+                                <span>$400</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RUN SIMULATION BUTTON -->
+                    <button id="btn-run-simulation" class="btn btn-orange btn-block btn-lg">
+                        <i class="fa-solid fa-play"></i>
+                        <span id="txt-run-sim">Simülasyonu Çalıştır (Sonraki Ay)</span>
+                    </button>
+                    
+                    <button id="btn-reset-simulation" class="btn btn-outline btn-block">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span id="txt-reset-sim">Simülasyonu Sıfırla</span>
+                    </button>
+                </aside>
+
+                <!-- MAIN WORKSPACE DETAILS -->
+                <div class="main-workspace">
+                    
+                    <!-- TOP KPI GRID -->
+                    <div class="kpi-grid">
+                        <!-- KPI Card: Profit/Loss -->
+                        <div class="kpi-card">
+                            <div class="kpi-card-header">
+                                <span class="kpi-title" id="kpi-title-profit">Net Kar / Zarar</span>
+                                <div class="kpi-icon orange-bg"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-val-profit">$0</div>
+                            <div class="kpi-trend" id="kpi-trend-profit">
+                                <i class="fa-solid fa-arrow-trend-up"></i> <span>--</span>
+                            </div>
+                        </div>
+
+                        <!-- KPI Card: Revenue / Sales -->
+                        <div class="kpi-card">
+                            <div class="kpi-card-header">
+                                <span class="kpi-title" id="kpi-title-revenue">Aylık Ciro</span>
+                                <div class="kpi-icon orange-bg"><i class="fa-solid fa-chart-line"></i></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-val-revenue">$0</div>
+                            <div class="kpi-trend text-muted" id="kpi-sales-count">
+                                <span id="txt-sales-qty">Satış: 0 adet</span>
+                            </div>
+                        </div>
+
+                        <!-- KPI Card: Customer Satisfaction -->
+                        <div class="kpi-card">
+                            <div class="kpi-card-header">
+                                <span class="kpi-title" id="kpi-title-customer">Müşteri Memnuniyeti</span>
+                                <div class="kpi-icon orange-bg"><i class="fa-solid fa-smile"></i></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-val-customer">0%</div>
+                            <div class="kpi-trend" id="kpi-trend-customer">
+                                <span>--</span>
+                            </div>
+                        </div>
+
+                        <!-- KPI Card: Employee Satisfaction -->
+                        <div class="kpi-card">
+                            <div class="kpi-card-header">
+                                <span class="kpi-title" id="kpi-title-employee">Çalışan Memnuniyeti</span>
+                                <div class="kpi-icon orange-bg"><i class="fa-solid fa-users"></i></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-val-employee">0%</div>
+                            <div class="kpi-trend" id="kpi-trend-employee">
+                                <span id="txt-emp-count">Çalışan Sayısı: 50</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MIDDLE SECTION: GRAPH AND METRICS DETAIL -->
+                    <div class="dashboard-middle-grid">
+                        
+                        <!-- Trend Graph Container -->
+                        <div class="card chart-container">
+                            <div class="card-header">
+                                <h3 id="txt-title-trend">Dijital İkiz Finansal ve Operasyonel Eğilimler</h3>
+                                <div class="chart-legend-selectors">
+                                    <span id="txt-graph-desc" class="text-muted small">Son 6 Aylık Simülasyon Verisi</span>
+                                </div>
+                            </div>
+                            <div class="card-body chart-body">
+                                <canvas id="trend-chart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Info & Operations Panel -->
+                        <div class="card stats-detail-card">
+                            <div class="card-header">
+                                <h3 id="txt-title-ops">Mevcut Durum Ayrıntıları (Ay <span id="sim-month-val">0</span>)</h3>
+                            </div>
+                            <div class="card-body">
+                                <ul class="ops-stats-list">
+                                    <li>
+                                        <span class="stat-label" id="lbl-stat-stock">Depodaki Stok:</span>
+                                        <span class="stat-value font-accent" id="stat-val-stock">0 / 0 Adet</span>
+                                    </li>
+                                    <li>
+                                        <span class="stat-label" id="lbl-stat-demand">Müşteri Talebi:</span>
+                                        <span class="stat-value font-accent" id="stat-val-demand">0 Adet</span>
+                                    </li>
+                                    <li>
+                                        <span class="stat-label" id="lbl-stat-capacity">Max Üretim Kapasitesi:</span>
+                                        <span class="stat-value font-accent" id="stat-val-capacity">0 Adet</span>
+                                    </li>
+                                    <li>
+                                        <span class="stat-label" id="lbl-stat-expenses">Aylık Toplam Gider:</span>
+                                        <span class="stat-value font-accent text-danger" id="stat-val-expenses">$0</span>
+                                    </li>
+                                </ul>
+
+                                <div class="mini-kpi-subgrid">
+                                    <div class="mini-kpi">
+                                        <div class="mini-title" id="txt-mini-market">Pazar Payı</div>
+                                        <div class="mini-value" id="stat-val-market">0.0%</div>
+                                    </div>
+                                    <div class="mini-kpi">
+                                        <div class="mini-title" id="txt-mini-turnover">Personel Kaybı</div>
+                                        <div class="mini-value" id="stat-val-turnover">0%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- BOTTOM SECTION: AI SUGGESTIONS -->
+                    <div class="card ai-insights-card">
+                        <div class="card-header">
+                            <div class="ai-header-title">
+                                <i class="fa-solid fa-wand-magic-sparkles magic-icon"></i>
+                                <h3 id="txt-title-insights">Dijital İkiz Yapay Zeka Öngörüleri ve Analizi</h3>
+                            </div>
+                            <span class="badge badge-orange-light animate-pulse" id="badge-ai-status">Aktif Analiz</span>
+                        </div>
+                        <div class="card-body insights-body" id="insights-container">
+                            <!-- Dynamic recommendations will be loaded here -->
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+        
+    </div>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
